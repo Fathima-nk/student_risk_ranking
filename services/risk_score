@@ -1,0 +1,90 @@
+'''from services.marks_trend import (
+    calculate_exam_score,
+    calculate_attendance_score,
+    calculate_homework_score
+)
+
+from db import get_db_connection
+
+
+# 🔹 Achievement score
+def get_achievement_score(student_id):
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    query = """
+        SELECT sa.status
+        FROM student_achievement sa
+        JOIN achievement a ON sa.achievement_id = a.id
+        WHERE sa.student_id = %s
+    """
+    cursor.execute(query, (student_id,))
+    records = cursor.fetchall()
+    cursor.close()
+    conn.close()
+
+    if not records:
+        return 0
+
+    total = 0
+    for r in records:
+        status = (r["status"] or "").lower()
+
+        if status == "first":
+            total += 100
+        elif status == "second":
+            total += 70
+        elif status == "third":
+            total += 50
+        else:
+            total += 20
+
+    return round(total / len(records), 2)
+
+
+# 🔹 Risk Ranking
+def student_risk_ranking(student_id):
+
+    exam = calculate_exam_score.py(student_id)
+    attendance = calculate_attendance_score(student_id)
+    homework = calculate_homework_score(student_id)
+    achievement = get_achievement_score(student_id)
+
+
+    def convert_trend_to_score(trend):
+        if trend == "Improving":
+            return 75
+        elif trend == "Declining":
+            return 40
+        else:
+            return 60
+
+    exam_score = convert_trend_to_score(exam.get("trend"))
+    attendance_score = convert_trend_to_score(attendance.get("trend"))
+    homework_score = convert_trend_to_score(homework.get("trend"))
+
+    # 🔹 weighted score
+    total_score = (
+        exam_score * 0.5 +
+        attendance_score * 0.2 +
+        homework_score * 0.2 +
+        achievement * 0.1
+    )
+
+    # 🔹 risk level
+    if total_score < 40:
+        risk = "High"
+    elif total_score < 70:
+        risk = "Medium"
+    else:
+        risk = "Low"
+
+    return {
+        "student_id": student_id,
+        "exam_score": exam_score,
+        "attendance_score": attendance_score,
+        "homework_score": homework_score,
+        "achievement_score": achievement,
+        "overall_score": round(total_score, 2),
+        "risk_level": risk
+    }'''
